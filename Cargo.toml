@@ -1,0 +1,19 @@
+[package]
+name = "patina-lm"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.87"
+license = "Apache-2.0"
+description = "A small, dependency-free causal transformer for prompt-response modeling with hand-written backpropagation"
+readme = "README.md"
+keywords = ["transformer", "language-model", "machine-learning", "educational"]
+categories = ["algorithms", "science", "educational"]
+
+[features]
+default = ["gpu"]
+gpu = ["dep:wgpu", "dep:pollster", "dep:bytemuck"]
+
+[dependencies]
+bytemuck = { version = "1", optional = true }
+pollster = { version = "0.4", optional = true }
+wgpu = { version = "31", default-features = false, features = ["vulkan", "wgsl"], optional = true }
