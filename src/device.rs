@@ -271,11 +271,12 @@ impl ActiveDevice {
     }
 }
 
-/// Lists all compute devices currently available (GPU adapters plus the CPU).
+/// Lists all selectable compute devices (non-software GPU adapters plus the CPU).
 pub fn available_devices() -> Vec<ActiveDevice> {
     #[cfg(feature = "gpu")]
     let devices: Vec<ActiveDevice> = crate::gpu::enumerate_adapters()
         .into_iter()
+        .filter(|a| !a.is_software)
         .map(|a| a.active_device())
         .chain(std::iter::once(ActiveDevice::Cpu))
         .collect();

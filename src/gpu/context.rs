@@ -28,7 +28,7 @@ use crate::device::{AdapterDescription, GpuVendor};
 use crate::ActiveDevice;
 use crate::{Error, Result};
 
-/// Enumeration of GPU adapters via wgpu (Vulkan on Linux, Metal/DX12 elsewhere).
+/// Enumeration of Vulkan GPU adapters via wgpu (RADV for AMD, NVK/NVIDIA for NVIDIA).
 pub(crate) fn enumerate_adapters() -> Vec<AdapterDescription> {
     let instance = global_instance();
     let _guard = GPU_INIT_LOCK.lock().unwrap();
