@@ -68,13 +68,13 @@ use patina_lm::{Device, PromptResponseLM};
 // Default: best available GPU (AMD prioritized), falling back to CPU.
 let model = PromptResponseLM::new(cfg, &mut rng)?;
 
-// Explicit device choices:
-let model = PromptResponseLM::new_with_device(cfg, &mut rng, Device::Cpu)?;
-let model = PromptResponseLM::new_with_device(cfg, &mut rng, Device::amd())?;
-let model = PromptResponseLM::new_with_device(cfg, &mut rng, Device::nvidia().fallback_to_cpu())?;
+// Explicit device choices, via `new_with_device`:
+let cpu = PromptResponseLM::new_with_device(cfg, &mut rng, Device::Cpu)?;
+let amd = PromptResponseLM::new_with_device(cfg, &mut rng, Device::amd())?;
+let nvidia_or_cpu =
+    PromptResponseLM::new_with_device(cfg, &mut rng, Device::nvidia().fallback_to_cpu())?;
 
 // Move a trained model (weights + AdamW moments) between devices:
-let mut model = model;
 model.to_device(Device::Cpu)?;
 println!("{}", model.active_device().describe());
 ```
